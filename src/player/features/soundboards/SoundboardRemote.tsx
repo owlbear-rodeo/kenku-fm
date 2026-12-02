@@ -72,6 +72,12 @@ export function SoundboardRemote({ onPlay, onStop }: SoundboardRemoteProps) {
         sounds: Object.values(soundboards.sounds),
       });
     });
+
+    return () => {
+      window.player.removeAllListeners(
+        "PLAYER_REMOTE_SOUNDBOARD_GET_ALL_REQUEST"
+      );
+    };
   }, [soundboards]);
 
   return <></>;

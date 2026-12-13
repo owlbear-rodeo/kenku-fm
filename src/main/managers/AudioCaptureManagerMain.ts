@@ -27,6 +27,8 @@ export class AudioCaptureManagerMain extends TypedEmitter<AudioCaptureManagerEve
     this._browserWindow = new BrowserWindow({
       webPreferences: {
         preload: AUDIO_CAPTURE_WINDOW_PRELOAD_WEBPACK_ENTRY,
+        // Prevent Chromium from throttling audio capture when minimized/unfocused
+        backgroundThrottling: false,
         // Disable sandbox for the audio capture window
         // This allows us to use a web worker in the preload script
         // https://github.com/electron/forge/issues/2931

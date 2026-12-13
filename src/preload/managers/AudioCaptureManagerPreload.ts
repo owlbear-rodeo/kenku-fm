@@ -79,10 +79,10 @@ export class AudioCaptureManagerPreload {
       "pcm-stream",
       {
         parameterData: {
-          // Set performance buffer size to 1 second (0.02 * 50)
-          // and lowLatency buffer size to 20ms (0.02)
+          // Set performance buffer size to 200ms (0.02 * 10) to avoid 1-second
+          // main-thread Opus encoding bursts, and lowLatency to 40ms (0.02 * 2)
           bufferSize:
-            streamingMode === "performance" ? FRAME_SIZE * 50 : FRAME_SIZE,
+            streamingMode === "performance" ? FRAME_SIZE * 10 : FRAME_SIZE * 2,
         },
       }
     );
